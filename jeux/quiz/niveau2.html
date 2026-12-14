@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Lignes2tram – Niveau 2</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#f4f7fa;color:#1b2b3a}
+h1{color:#154c70;font-size:1.4rem}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px #0002}
+button.o{display:block;width:100%;margin:8px 0;padding:14px;font-size:1rem;border:2px solid #154c70;background:#fff;border-radius:10px;text-align:left}
+button.ok{background:#d5f0dc;border-color:#2e8b4a}
+button.ko{background:#f8d7d7;border-color:#c0392b}
+button.n{background:#154c70;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:1rem;margin-top:10px}
+.p{font-size:.9rem;color:#555}
+.e{margin-top:10px;padding:10px;background:#eef4f9;border-radius:8px}
+</style></head><body>
+<h1>Quiz Lignes2tram – Niveau 2</h1>
+<div class="card" id="c"></div>
+<p class="p">Informations issues de l'info travaux du 10 décembre 2026. Les dates sont prévisionnelles et peuvent évoluer. Plus d'infos : lignes2tram.fr</p>
+<script>
+const Q=[
+{q:"Quand est prévu le raccordement de la ligne 2 à la ligne A de tramway ?",o:["Printemps 2027","Été 2027","Automne 2027","2028"],c:1,e:"Le raccordement est prévu à l'été 2027, place de la Liberté et au carrefour de Verdun."},
+{q:"Quelle est la période de la phase 1 des travaux place de la Liberté ?",o:["Du 4 janvier au 19 février 2027","Du 11 janvier au 8 mars 2027","Du 18 janvier au 19 février 2027","Du 4 janvier au 8 mars 2027"],c:0,e:"La phase 1 se déroule du 4 janvier au 19 février 2027."},
+{q:"Quelle est la période de la phase 1 des travaux au carrefour de Verdun ?",o:["Du 4 janvier au 19 février 2027","Du 18 janvier au 8 mars 2027","Du 11 janvier au 19 février 2027","Du 8 mars au 19 avril 2027"],c:1,e:"Au carrefour de Verdun, la phase 1 va du 18 janvier au 8 mars 2027."},
+{q:"Quels sont les horaires approximatifs de fermeture de l'avenue de Grammont, les nuits du 4 au 8 janvier ?",o:["De 18 h à 22 h","De 20 h à 7 h","De 22 h à 5 h","De 6 h à 20 h"],c:1,e:"La fermeture de nuit a lieu de 20 h à 7 h environ, au niveau de l'école Buisson-Molière."},
+{q:"Quelle rue passe en sens unique pendant ces fermetures de nuit ?",o:["Rue Molière","Rue Febvotte","Rue Jules Ferry","Rue Nioche"],c:1,e:"La rue Febvotte est mise en sens unique, avec une déviation."},
+{q:"Devant quel établissement la chaussée de l'avenue de Grammont est-elle élargie ?",o:["L'école Buisson-Molière","La mairie","Le parking Tulasne","Une crèche"],c:0,e:"De l'enrobé est posé pour élargir la chaussée devant l'école Buisson-Molière."},
+{q:"Après la pose d'enrobé place de la Liberté, que construit-on ?",o:["Les quais d'une station","Les fondations des futurs poteaux des fils électriques","Un nouveau parking","Une piste cyclable définitive"],c:1,e:"On construit les fondations des poteaux qui porteront les fils d'alimentation des rames."},
+{q:"À partir du 18 janvier, quelle circulation est temporairement supprimée ?",o:["La contre-allée de l'avenue du Général de Gaulle","Le boulevard Jean Royer en entier","La ligne A de tramway","Le carrefour de Verdun"],c:0,e:"La circulation est supprimée sur la contre-allée de l'avenue du Général de Gaulle."},
+{q:"Pendant le chantier, que devient l'accès aux commerces ?",o:["Ils ferment pendant toute la durée","Ils restent ouverts et accessibles","Ils ouvrent seulement le matin","Ils sont accessibles uniquement à pied le week-end"],c:1,e:"Les commerces restent ouverts et accessibles pendant la durée du chantier."},
+{q:"Que se passe-t-il pour les bus et la ligne A de tramway ?",o:["Ils sont arrêtés pendant les travaux","Leur circulation est maintenue, certains arrêts de bus peuvent être déplacés","Seule la ligne A est maintenue","Tous les arrêts sont supprimés"],c:1,e:"La circulation des bus et de la ligne A est maintenue. Certains arrêts de bus peuvent être déplacés temporairement."}
+];
+let i=0,s=0;const c=document.getElementById('c');
+function show(){
+ if(i>=Q.length){c.innerHTML='<h2>Bravo !</h2><p>Votre score : '+s+' / '+Q.length+'</p><button class="n" onclick="i=0;s=0;show()">Rejouer</button>';return}
+ const q=Q[i];
+ c.innerHTML='<p class="p">Question '+(i+1)+' / '+Q.length+'</p><h3>'+q.q+'</h3>';
+ q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.onclick=()=>answer(k);c.appendChild(b)})
+}
+function answer(k){
+ const q=Q[i];
+ c.querySelectorAll('button.o').forEach((b,j)=>{b.disabled=true;if(j==q.c)b.classList.add('ok');else if(j==k)b.classList.add('ko')});
+ if(k==q.c)s++;
+ const d=document.createElement('div');d.className='e';
+ d.textContent=(k==q.c?'Bonne réponse. ':'Pas tout à fait. ')+q.e;c.appendChild(d);
+ const n=document.createElement('button');n.className='n';
+ n.textContent=i==Q.length-1?'Voir mon score':'Question suivante';
+ n.onclick=()=>{i++;show()};c.appendChild(n)
+}
+show()
+</script></body></html>
